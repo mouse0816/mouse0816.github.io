@@ -5,131 +5,171 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>사내 캠페인 행사 안내</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-    </style>
+    <title>연말 캠페인 행사 안내</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #edf2f8;
+        --bg: #e9eff6;
         --surface: #ffffff;
-        --surface-soft: #f4f8fc;
-        --ink: #16283d;
+        --surface-soft: #f2f6fb;
+        --ink: #16283e;
         --muted: #5a6d82;
-        --line: #d7e2ee;
-        --blue: #2563a8;
-        --blue-deep: #173f6e;
-        --blue-soft: #e2ecf7;
-        --chip-ink: #1d4e82;
-        --pending-bg: #eef4fb;
-        --pending-ink: #47617f;
-        --hero-ink: #ffffff;
-        --hero-muted: #c9dcf0;
-        --shadow: 0 18px 44px rgba(23, 63, 110, 0.12);
+        --navy: #1c3a5e;
+        --navy-deep: #122a47;
+        --accent: #2f6fb2;
+        --accent-soft: #dce9f5;
+        --line: #cfdce9;
+        --pending-bg: #eef4fa;
+        --pending-ink: #31597f;
+        --shadow: 0 18px 40px rgba(28, 58, 94, 0.12);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0c1521;
-          --surface: #142233;
-          --surface-soft: #182a40;
-          --ink: #e8f0f8;
-          --muted: #a7b9cc;
-          --line: #263c55;
-          --blue: #6ea8dd;
-          --blue-deep: #0f2c4e;
-          --blue-soft: #1c3552;
-          --chip-ink: #bcd6f2;
-          --pending-bg: #1a2f47;
-          --pending-ink: #b3c9e0;
-          --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+          --bg: #0d1622;
+          --surface: #162334;
+          --surface-soft: #1a2a3f;
+          --ink: #e8eff7;
+          --muted: #a3b4c6;
+          --navy: #2a4d77;
+          --navy-deep: #10233a;
+          --accent: #7db1dd;
+          --accent-soft: #223c5a;
+          --line: #2c425c;
+          --pending-bg: #1d3049;
+          --pending-ink: #bcd4ec;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
         }
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        * { transition: none !important; }
       }
       body {
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-        line-height: 1.6;
+        font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         -webkit-font-smoothing: antialiased;
       }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 20px 18px 56px; }
+      .wrap {
+        width: min(880px, 100% - 40px);
+        margin: 0 auto;
+        padding: 28px 0 56px;
+      }
 
       /* ---------- Hero ---------- */
       .hero {
         position: relative;
         overflow: hidden;
+        background: linear-gradient(150deg, var(--navy) 0%, var(--navy-deep) 100%);
+        color: #f2f7fc;
         border-radius: 24px;
-        background: linear-gradient(140deg, #1b4a7d 0%, #173f6e 55%, #123258 100%);
-        color: var(--hero-ink);
-        padding: 40px 28px 34px;
+        padding: clamp(32px, 6vw, 56px);
         box-shadow: var(--shadow);
       }
-      .hero::before, .hero::after {
+      .hero::after {
         content: "";
         position: absolute;
+        right: -90px;
+        top: -90px;
+        width: 300px;
+        height: 300px;
         border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        border: 44px solid rgba(125, 177, 221, 0.16);
         pointer-events: none;
       }
-      .hero::before { width: 340px; height: 340px; right: -120px; top: -160px; }
-      .hero::after { width: 200px; height: 200px; right: -40px; top: -80px; border-color: rgba(255,255,255,0.10); }
-      .hero > * { position: relative; z-index: 1; }
-      .audience {
-        display: inline-flex; align-items: center; gap: 7px;
-        font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
-        background: rgba(255,255,255,0.12);
-        border: 1px solid rgba(255,255,255,0.22);
-        border-radius: 999px; padding: 5px 13px;
+      .hero::before {
+        content: "";
+        position: absolute;
+        right: 70px;
+        bottom: -130px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(125, 177, 221, 0.10);
+        pointer-events: none;
       }
-      .audience svg { width: 15px; height: 15px; flex: none; }
-      h1 {
-        margin: 18px 0 6px;
-        font-size: clamp(30px, 6.4vw, 46px);
-        line-height: 1.22;
-        letter-spacing: -0.02em;
+      .hero-inner { position: relative; z-index: 1; max-width: 620px; }
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      .badge-draft {
+        background: #f2f7fc;
+        color: var(--navy-deep);
+      }
+      .badge-audience {
+        background: transparent;
+        color: #c9dcf0;
+        border: 1px solid rgba(201, 220, 240, 0.55);
+      }
+      .hero .label {
+        margin: 0 0 6px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #a9c4de;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2rem, 6.5vw, 3.1rem);
         font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
         word-break: keep-all;
       }
-      .hero .subtitle { margin: 0; color: var(--hero-muted); font-size: 16px; word-break: keep-all; }
-      .hero .status-line {
-        margin: 24px 0 0;
-        display: flex; align-items: flex-start; gap: 9px;
-        background: rgba(255,255,255,0.09);
-        border: 1px solid rgba(255,255,255,0.16);
-        border-radius: 14px; padding: 13px 15px;
-        font-size: 14.5px; color: #e3eef9; word-break: keep-all;
+      .hero .lede {
+        margin: 18px 0 0;
+        font-size: clamp(1rem, 2.6vw, 1.08rem);
+        color: #d5e4f2;
+        word-break: keep-all;
       }
-      .hero .status-line svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
 
-      /* ---------- Nav ---------- */
-      nav.toc {
-        display: flex; flex-wrap: wrap; gap: 8px;
-        margin: 18px 0 6px;
+      /* ---------- Quick nav ---------- */
+      .quick-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 4px;
       }
-      nav.toc a {
-        display: inline-flex; align-items: center;
-        min-height: 40px; padding: 8px 16px;
+      .quick-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 8px 18px;
         border-radius: 999px;
         background: var(--surface);
         border: 1px solid var(--line);
-        color: var(--chip-ink);
-        font-size: 14.5px; font-weight: 600;
+        color: var(--navy);
+        font-size: 0.95rem;
+        font-weight: 700;
         text-decoration: none;
-        transition: background 0.15s ease, border-color 0.15s ease;
       }
-      nav.toc a:hover, nav.toc a:focus-visible { background: var(--blue-soft); border-color: var(--blue); }
-      nav.toc a.active { background: var(--blue); border-color: var(--blue); color: #fff; }
       @media (prefers-color-scheme: dark) {
-        nav.toc a.active { color: #0c1521; }
+        .quick-nav a { color: var(--ink); }
+      }
+      .quick-nav a:hover,
+      .quick-nav a:focus-visible {
+        border-color: var(--accent);
+        color: var(--accent);
+        outline: none;
       }
 
       /* ---------- Sections ---------- */
@@ -137,112 +177,186 @@
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 20px;
-        padding: 26px 24px;
-        margin-top: 16px;
-        scroll-margin-top: 16px;
+        padding: clamp(24px, 5vw, 40px);
+        margin-top: 20px;
+        scroll-margin-top: 20px;
       }
-      .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
-      .sec-icon {
-        width: 40px; height: 40px; flex: none;
-        display: grid; place-items: center;
-        border-radius: 12px;
-        background: var(--blue-soft); color: var(--blue);
-      }
-      .sec-icon svg { width: 21px; height: 21px; }
-      h2 { margin: 0; font-size: 21px; letter-spacing: -0.01em; font-weight: 750; }
-      .sec-desc { margin: 4px 0 18px; color: var(--muted); font-size: 15px; word-break: keep-all; }
-
-      .rows { display: grid; gap: 0; }
-      .row {
-        display: grid; grid-template-columns: 128px 1fr; gap: 14px;
-        padding: 14px 2px;
-        border-top: 1px solid var(--line);
+      .section-head {
+        display: flex;
         align-items: center;
+        gap: 14px;
+        margin-bottom: 8px;
       }
-      .row:first-child { border-top: none; padding-top: 4px; }
-      .row dt { font-weight: 650; font-size: 15px; color: var(--ink); }
-      .row dd { margin: 0; font-size: 15.5px; }
-      .pending {
-        display: inline-flex; align-items: center; gap: 6px;
-        background: var(--pending-bg); color: var(--pending-ink);
-        border: 1px dashed var(--line);
-        border-radius: 999px; padding: 3px 12px;
-        font-size: 14px; font-weight: 600;
+      .icon {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: var(--accent-soft);
+        color: var(--accent);
       }
-      .pending::before {
-        content: ""; width: 7px; height: 7px; border-radius: 50%;
-        background: var(--blue); opacity: 0.55; flex: none;
+      .icon svg { width: 24px; height: 24px; }
+      h2 {
+        margin: 0;
+        font-size: clamp(1.3rem, 4vw, 1.55rem);
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        word-break: keep-all;
       }
-      .confirmed { font-weight: 650; }
-
-      /* Program */
-      .program-note {
-        display: flex; gap: 12px; align-items: flex-start;
-        background: var(--surface-soft);
-        border: 1px solid var(--line);
-        border-radius: 16px; padding: 18px;
-      }
-      .program-note svg { width: 22px; height: 22px; flex: none; color: var(--blue); margin-top: 2px; }
-      .program-note p { margin: 0; font-size: 15.5px; word-break: keep-all; }
-      .program-note p + p { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
-      ul.to-announce {
-        list-style: none; margin: 16px 0 0; padding: 0;
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      }
-      ul.to-announce li {
-        border: 1px solid var(--line); border-radius: 14px;
-        padding: 14px 15px; background: var(--surface);
-      }
-      ul.to-announce .label { display: block; font-weight: 650; font-size: 15px; margin-bottom: 5px; }
-      ul.to-announce .state { font-size: 13.5px; color: var(--pending-ink); font-weight: 600; }
-
-      /* Apply */
-      .apply-status {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
-        background: var(--blue-soft);
-        border-radius: 16px; padding: 17px 18px; margin-bottom: 8px;
-      }
-      .apply-status .badge {
-        background: var(--blue); color: #fff;
-        font-size: 13.5px; font-weight: 700;
-        border-radius: 999px; padding: 4px 13px;
-      }
-      @media (prefers-color-scheme: dark) { .apply-status .badge { color: #0c1521; } }
-      .apply-status p { margin: 0; font-size: 15px; word-break: keep-all; }
-
-      footer {
-        margin-top: 22px; padding: 0 6px;
-        color: var(--muted); font-size: 13.5px; text-align: center;
+      .section-desc {
+        margin: 0 0 20px;
+        color: var(--muted);
         word-break: keep-all;
       }
 
-      @media (max-width: 640px) {
-        .wrap { padding: 14px 12px 48px; }
-        .hero { padding: 30px 20px 26px; border-radius: 20px; }
-        section { padding: 22px 18px; border-radius: 18px; }
-        .row { grid-template-columns: 96px 1fr; gap: 10px; }
-        ul.to-announce { grid-template-columns: 1fr; }
-        ul.to-announce li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-        ul.to-announce .label { margin-bottom: 0; }
+      .pending {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: var(--pending-bg);
+        color: var(--pending-ink);
+        font-size: 0.92rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .pending::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: none;
+      }
+
+      /* 일시와 장소 */
+      .fact-list { margin: 0; }
+      .fact {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+      .fact:first-child { border-top: none; padding-top: 4px; }
+      .fact:last-child { padding-bottom: 4px; }
+      .fact dt {
+        font-weight: 700;
+        color: var(--muted);
+        word-break: keep-all;
+      }
+      .fact dd { margin: 0; text-align: right; }
+
+      /* 프로그램 순서 */
+      .program {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .program li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 0 18px 34px;
+      }
+      .program li::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 3px solid var(--accent);
+        z-index: 1;
+      }
+      .program li::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--line);
+      }
+      .program li:first-child::after { top: 50%; }
+      .program li:last-child::after { bottom: 50%; }
+      .program .step-name {
+        font-weight: 700;
+        word-break: keep-all;
+      }
+      .program .step-note {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.92rem;
+        font-weight: 400;
+        color: var(--muted);
+        word-break: keep-all;
+      }
+
+      /* 신청 안내 / 문의처 */
+      .notice-box {
+        background: var(--surface-soft);
+        border: 1px dashed var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .notice-box p {
+        margin: 0;
+        color: var(--muted);
+        word-break: keep-all;
+      }
+      .notice-box strong { color: var(--ink); }
+
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.92rem;
+        word-break: keep-all;
+      }
+
+      @media (max-width: 560px) {
+        .wrap { width: calc(100% - 32px); padding-top: 18px; }
+        .hero { border-radius: 20px; }
+        .fact { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .fact dd { text-align: left; }
+        .program li { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .notice-box { flex-direction: column; align-items: flex-start; }
       }
     </style>
   </head>
   <body>
     <main class="wrap">
       <header class="hero">
-        <span class="audience">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          사내 임직원 대상
-        </span>
-        <h1>사내 캠페인 행사 안내</h1>
-        <p class="subtitle">행사 제목은 <strong>확인 필요</strong>입니다. 확정되는 대로 이 페이지에 반영해 안내드리겠습니다.</p>
-        <p class="status-line">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span>일시·장소·프로그램 등 세부 정보는 아직 확정되지 않아, 아래 항목에 ‘추후 안내’ 또는 ‘확인 필요’로 표시했습니다.</span>
-        </p>
+        <div class="hero-inner">
+          <div class="badge-row">
+            <span class="badge badge-draft">초안</span>
+            <span class="badge badge-audience">사내 임직원 대상</span>
+          </div>
+          <h1>연말 캠페인 행사 안내</h1>
+          <p class="lede">
+            연말 캠페인 행사 안내 페이지입니다. 아직 확정된 내용이 없어
+            세부 항목을 ‘추후 공지’로 표시했습니다. 내용이 정해지면 이
+            페이지에 반영해 다시 안내드리겠습니다.
+          </p>
+        </div>
       </header>
 
-      <nav class="toc" aria-label="페이지 목차">
+      <nav class="quick-nav" aria-label="안내 항목 바로가기">
         <a href="#when-where">일시와 장소</a>
         <a href="#program">프로그램 순서</a>
         <a href="#apply">신청 안내</a>
@@ -250,124 +364,87 @@
       </nav>
 
       <section id="when-where" aria-labelledby="when-where-title">
-        <div class="sec-head">
-          <span class="sec-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <div class="section-head">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M3 10h18M8 3v4M16 3v4" />
+            </svg>
           </span>
           <h2 id="when-where-title">일시와 장소</h2>
         </div>
-        <p class="sec-desc">행사일과 개최 장소는 확정 후 안내드립니다.</p>
-        <dl class="rows">
-          <div class="row">
+        <p class="section-desc">행사 일정과 열리는 장소는 확정되는 대로 안내드리겠습니다.</p>
+        <dl class="fact-list">
+          <div class="fact">
             <dt>일시</dt>
-            <dd><span class="pending">추후 안내</span></dd>
+            <dd><span class="pending">추후 공지</span></dd>
           </div>
-          <div class="row">
+          <div class="fact">
             <dt>장소</dt>
-            <dd><span class="pending">추후 안내</span></dd>
-          </div>
-          <div class="row">
-            <dt>대상</dt>
-            <dd class="confirmed">사내 임직원</dd>
+            <dd><span class="pending">추후 공지</span></dd>
           </div>
         </dl>
       </section>
 
       <section id="program" aria-labelledby="program-title">
-        <div class="sec-head">
-          <span class="sec-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        <div class="section-head">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 6h11M9 12h11M9 18h11" />
+              <circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none" />
+              <circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none" />
+              <circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none" />
+            </svg>
           </span>
           <h2 id="program-title">프로그램 순서</h2>
         </div>
-        <p class="sec-desc">세부 프로그램과 진행 순서는 확정 후 안내드립니다.</p>
-        <div class="program-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          <div>
-            <p><strong>프로그램 순서는 추후 안내</strong> 예정입니다.</p>
-            <p>순서와 시간 배분이 정해지면 이 항목에 순서대로 정리해 드리겠습니다.</p>
-          </div>
-        </div>
-        <ul class="to-announce">
-          <li><span class="label">시작·종료 시간</span><span class="state">추후 안내</span></li>
-          <li><span class="label">세부 순서</span><span class="state">추후 안내</span></li>
-          <li><span class="label">진행 방식</span><span class="state">확인 필요</span></li>
+        <p class="section-desc">진행 순서는 프로그램이 확정된 뒤 순서대로 안내드리겠습니다.</p>
+        <ul class="program">
+          <li>
+            <span class="step-name">프로그램 구성
+              <span class="step-note">세부 순서와 내용은 아직 정해지지 않았습니다.</span>
+            </span>
+            <span class="pending">추후 공지</span>
+          </li>
         </ul>
       </section>
 
       <section id="apply" aria-labelledby="apply-title">
-        <div class="sec-head">
-          <span class="sec-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <div class="section-head">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
           </span>
           <h2 id="apply-title">신청 안내</h2>
         </div>
-        <p class="sec-desc">신청 방법과 마감 일정은 확정 후 안내드립니다.</p>
-        <div class="apply-status">
-          <span class="badge">신청 안내 예정</span>
-          <p>아직 신청을 받고 있지 않습니다. 신청이 시작되면 방법과 마감을 이곳에 안내드리겠습니다.</p>
+        <p class="section-desc">신청 방법과 기간은 확정되는 대로 안내드리겠습니다.</p>
+        <div class="notice-box">
+          <p><strong>신청 방법</strong>은 아직 정해지지 않았습니다.</p>
+          <span class="pending">추후 공지</span>
         </div>
-        <dl class="rows">
-          <div class="row">
-            <dt>신청 대상</dt>
-            <dd class="confirmed">사내 임직원</dd>
-          </div>
-          <div class="row">
-            <dt>신청 방법</dt>
-            <dd><span class="pending">추후 안내</span></dd>
-          </div>
-          <div class="row">
-            <dt>신청 마감</dt>
-            <dd><span class="pending">추후 안내</span></dd>
-          </div>
-        </dl>
       </section>
 
       <section id="contact" aria-labelledby="contact-title">
-        <div class="sec-head">
-          <span class="sec-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <div class="section-head">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z" />
+            </svg>
           </span>
           <h2 id="contact-title">문의처</h2>
         </div>
-        <p class="sec-desc">담당 부서와 연락처는 확정 후 안내드립니다.</p>
-        <dl class="rows">
-          <div class="row">
-            <dt>담당 부서</dt>
-            <dd><span class="pending">확인 필요</span></dd>
-          </div>
-          <div class="row">
-            <dt>담당자</dt>
-            <dd><span class="pending">확인 필요</span></dd>
-          </div>
-          <div class="row">
-            <dt>연락처</dt>
-            <dd><span class="pending">확인 필요</span></dd>
-          </div>
-        </dl>
+        <p class="section-desc">행사 관련 문의 창구는 확정되는 대로 안내드리겠습니다.</p>
+        <div class="notice-box">
+          <p><strong>문의처</strong>는 아직 정해지지 않았습니다.</p>
+          <span class="pending">추후 공지</span>
+        </div>
       </section>
 
-      <footer>세부 정보가 확정되면 이 페이지를 업데이트해 다시 안내드리겠습니다.</footer>
+      <footer>
+        <p>이 페이지는 초안입니다. 확정된 내용이 나오면 항목별로 업데이트해 다시 공지하겠습니다.</p>
+      </footer>
     </main>
-
-    <script>
-      (function () {
-        var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
-        var sections = links.map(function (a) {
-          return document.querySelector(a.getAttribute("href"));
-        });
-        function onScroll() {
-          var current = -1;
-          sections.forEach(function (sec, i) {
-            if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.45) current = i;
-          });
-          links.forEach(function (a, i) {
-            a.classList.toggle("active", i === current);
-          });
-        }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
-      })();
-    </script>
   </body>
 </html>
